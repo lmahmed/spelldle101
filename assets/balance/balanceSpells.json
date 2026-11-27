@@ -1570,5 +1570,26 @@
         "target": "enemy"
       }
     ]
+  },
+  {
+    "name": "Eldritch Ritual",
+    "school": "Balance",
+    "pipCost": 9,
+    "archmastery": [
+      "Balance"
+    ],
+    "arc": "Arc 5",
+    "source": [
+      "quest",
+      "trainer"
+    ],
+    "image": "./assets/balance/Eldritch_Ritual.jpg",
+    "description": "Deals 705 Balance Damage to all enemies",
+    "effects": [
+      {
+        "type": "damage",
+        "target": "aoe"
+      }
+    ]
   }
 ]

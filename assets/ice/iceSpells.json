@@ -1384,5 +1384,26 @@
       }
     ],
     "image": "./assets/ice/Winter_Moon.jpg"
+  },
+  {
+    "name": "Great Tri-Roga",
+    "school": "Ice",
+    "pipCost": 9,
+    "archmastery": [
+      "Ice"
+    ],
+    "arc": "Arc 5",
+    "source": [
+      "quest",
+      "trainer"
+    ],
+    "image": "./assets/ice/Great_Tri-Roga.jpg",
+    "description": "Deals 690 Ice Damage to all enemies",
+    "effects": [
+      {
+        "type": "damage",
+        "target": "aoe"
+      }
+    ]
   }
 ]

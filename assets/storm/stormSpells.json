@@ -1284,5 +1284,30 @@
         "target": "self"
       }
     ]
+  },
+  {
+    "name": "Hurricane",
+    "school": "Storm",
+    "pipCost": 9,
+    "archmastery": [
+      "Storm"
+    ],
+    "arc": "Arc 5",
+    "source": [
+      "quest",
+      "trainer"
+    ],
+    "image": "./assets/storm/Hurricane.jpg",
+    "description": "Deals 930 Storm Damage to and applies a +15% incoming Damage Aura for 3 Rounds on all enemies",
+    "effects": [
+      {
+        "type": "damage",
+        "target": "aoe"
+      },
+      {
+        "type": "aura",
+        "target": "aoe"
+      }
+    ]
   }
 ]

@@ -1368,5 +1368,26 @@
         "target": "aoe"
       }
     ]
+  },
+  {
+    "name": "Ravenous Swarm",
+    "school": "Death",
+    "pipCost": 9,
+    "archmastery": [
+      "Death"
+    ],
+    "arc": "Arc 5",
+    "source": [
+      "quest",
+      "trainer"
+    ],
+    "image": "./assets/death/Ravenous_Swarm.jpg",
+    "description": "Deals 630 Death Drain Damage to all enemies and heals the caster for half of the Damage dealt",
+    "effects": [
+      {
+        "type": "damage-drain",
+        "target": "aoe"
+      }
+    ]
   }
 ]

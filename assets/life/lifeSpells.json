@@ -1457,5 +1457,26 @@
         "target": "aoe"
       }
     ]
+  },
+  {
+    "name": "Resurrected Lament",
+    "school": "Life",
+    "pipCost": 9,
+    "archmastery": [
+      "Life"
+    ],
+    "arc": "Arc 5",
+    "source": [
+      "quest",
+      "trainer"
+    ],
+    "image": "./assets/life/Resurrected_Lament.jpg",
+    "description": "Deals 690 Life Damage to all enemies",
+    "effects": [
+      {
+        "type": "damage",
+        "target": "aoe"
+      }
+    ]
   }
 ]

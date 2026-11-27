@@ -1358,5 +1358,30 @@
         "target": "self"
       }
     ]
+  },
+  {
+    "name": "Flamelash Squid",
+    "school": "Fire",
+    "pipCost": 9,
+    "archmastery": [
+      "Fire"
+    ],
+    "arc": "Arc 5",
+    "source": [
+      "quest",
+      "trainer"
+    ],
+    "image": "./assets/fire/Flamelash_Squid.jpg",
+    "description": "Deals 695 Fire Damage to and applies a +25% Damage Ward on all enemies",
+    "effects": [
+      {
+        "type": "damage",
+        "target": "aoe"
+      },
+      {
+        "type": "ward-trap",
+        "target": "aoe"
+      }
+    ]
   }
 ]

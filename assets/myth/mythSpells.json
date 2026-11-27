@@ -1452,5 +1452,26 @@
         "target": "enemy"
       }
     ]
+  },
+  {
+    "name": "Akashic Library",
+    "school": "Myth",
+    "pipCost": 9,
+    "archmastery": [
+      "Myth"
+    ],
+    "arc": "Arc 5",
+    "source": [
+      "quest",
+      "trainer"
+    ],
+    "image": "./assets/myth/Akashic_Library.jpg",
+    "description": "Deals 750 Myth Damage to all enemies",
+    "effects": [
+      {
+        "type": "damage",
+        "target": "aoe"
+      }
+    ]
   }
 ]
