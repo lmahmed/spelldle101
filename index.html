@@ -1184,6 +1184,7 @@ supabaseClient.auth.onAuthStateChange(async (event, session) => {
 
       await loadUserProfile();
       updateAuthUI();
+      checkUpdateToast();
       loadCalCompletions().then(() => {updateDateCheckmark()});
     }, 0);
   } else if(event === 'SIGNED_OUT'){
@@ -1323,6 +1324,7 @@ function applySettings(){
   SCHOOL_COLORS = settings.colorblind ? {...SCHOOL_COLORS_CB} : {...SCHOOL_COLORS_NORMAL};
   // Reduce animations
   document.body.classList.toggle('reduce-animations', !!settings.reduceanimations);
+  renderSchoolFilters();
 }
 
 // ─── Share ────────────────────────────────────────────────────────
@@ -1529,6 +1531,7 @@ async function loadUserProfile(){
         settings.schoolfilter = data.show_school_filters;
         settings.hints = data.show_hints;
         saveSettings();
+        applySettings();
       }
       if(data){
         userProfile = {
@@ -2521,22 +2524,19 @@ const LATEST_UPDATE_DATE = '2026-06-04';
 const UPDATE_TOAST_SECS = 8;
 
 function checkUpdateToast(){
-  // Check Supabase profile first, fall back to localStorage
-  if (supabaseProfile?.last_seen_update != null){
-    localStorage.setItem('update_seen_date', supabaseProfile?.last_seen_update);
-  }
-  const seen = localStorage.getItem('update_seen_date');
-  if(seen >= LATEST_UPDATE_DATE) return;
+  if(!supabaseProfile) return;                         // profile failed to load: don't guess
+  const seen = supabaseProfile.last_seen_update;       // null for saves that never saw one
+  if(seen && seen >= LATEST_UPDATE_DATE) return;
   showUpdateToast();
 }
 
 function showUpdateToast(){
-  localStorage.setItem('update_seen_date', LATEST_UPDATE_DATE);
   // Sync to Supabase fire and forget
    if(saveId){
     (async () => {
       const { error } = await supabaseClient.rpc('update_last_seen_update', { p_date: LATEST_UPDATE_DATE });
       if(error) console.warn('update_last_seen_update failed:', error);
+      else supabaseProfile.last_seen_update = LATEST_UPDATE_DATE;
     })();
   }
   const [y,m,d] = LATEST_UPDATE_DATE.split('-').map(Number);
@@ -3664,7 +3664,6 @@ async function loadSpells(){
     updateDatePill();
     updateDateCheckmark();
     startCountdownTimer();
-    checkUpdateToast();
     if(_invalidChallenge) showToast("Challenge link was invalid — playing today\'s daily instead");
   }catch(err){
     txt.innerHTML='';
